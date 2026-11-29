@@ -29,8 +29,6 @@ function M.model_name(path, root)
     return nil, "Current file is not under app/models"
   end
 
-  -- Return the relative model path (e.g. admin/api_client). Rails performs
-  -- the actual camelization so application-specific acronyms are respected.
   return relative:gsub("^app/models/", ""):gsub("%.rb$", "")
 end
 
