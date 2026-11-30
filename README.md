@@ -3,6 +3,12 @@
 A small Neovim plugin for inspecting the current database schema of a Rails
 model.
 
+> [!WARNING]
+> This plugin is early and experimental. Expect bugs, missing features and
+> breaking changes (including config options) before 1.0.
+
+![The :RailsSchema floating window](assets/schema-screenshot.png)
+
 ## Requirements
 
 - Neovim 0.9+
