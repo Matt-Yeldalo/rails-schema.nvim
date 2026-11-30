@@ -46,6 +46,7 @@ mapping. Press `q` or `<Esc>` to close the floating window.
 | `title_pos`         | `center`       | Title position                                       |
 | `show_indexes`      | `true`         | Display indexes                                      |
 | `show_foreign_keys` | `true`         | Display foreign keys                                 |
+| `colors`            | theme groups   | Per-element highlight: a group name to link to, or a table like `{ fg = "#ff0000", bold = true }`. Keys: `title`, `heading`, `separator`, `header`, `name`, `type`, `constraint` |
 | `source`            | `auto`         | `auto` (schema.rb, then database), `schema`, or `db` |
 | `rails_command`     | `bin/rails`    | Rails executable, relative to project root           |
 | `environment`       | `development`  | Rails environment used for database lookups          |
