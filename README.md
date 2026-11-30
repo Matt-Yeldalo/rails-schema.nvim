@@ -37,18 +37,18 @@ mapping. Press `q` or `<Esc>` to close the floating window.
 
 ## Configuration
 
-| Option              | Default        | Description                                       |
-| ------------------- | -------------- | ------------------------------------------------- |
-| `border`            | `rounded`      | Floating window border                            |
-| `width`             | `0.55`         | Window width as a fraction of the editor          |
-| `height`            | `0.65`         | Window height as a fraction of the editor         |
-| `title`             | `Rails Schema` | Floating window title                             |
-| `title_pos`         | `center`       | Title position                                    |
-| `show_indexes`      | `true`         | Display indexes                                   |
-| `show_foreign_keys` | `true`         | Display foreign keys                              |
+| Option              | Default        | Description                                          |
+| ------------------- | -------------- | ---------------------------------------------------- |
+| `border`            | `rounded`      | Floating window border                               |
+| `width`             | `0.55`         | Window width as a fraction of the editor             |
+| `height`            | `0.65`         | Window height as a fraction of the editor            |
+| `title`             | `Rails Schema` | Floating window title                                |
+| `title_pos`         | `center`       | Title position                                       |
+| `show_indexes`      | `true`         | Display indexes                                      |
+| `show_foreign_keys` | `true`         | Display foreign keys                                 |
 | `source`            | `auto`         | `auto` (schema.rb, then database), `schema`, or `db` |
-| `rails_command`     | `bin/rails`    | Rails executable, relative to project root        |
-| `environment`       | `development`  | Rails environment used for database lookups       |
+| `rails_command`     | `bin/rails`    | Rails executable, relative to project root           |
+| `environment`       | `development`  | Rails environment used for database lookups          |
 
 ## Schema sources
 

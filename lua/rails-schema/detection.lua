@@ -24,7 +24,9 @@ function M.model_name(path, root)
   path = normalize(path or vim.api.nvim_buf_get_name(0))
   root = normalize(root)
 
-  local relative = vim.fs.relpath(root, path)
+  -- vim.fs.relpath only exists in Neovim 0.11+
+  local prefix = root:gsub("/+$", "") .. "/"
+  local relative = path:sub(1, #prefix) == prefix and path:sub(#prefix + 1) or nil
   if not relative or not relative:match("^app/models/.+%.rb$") then
     return nil, "Current file is not under app/models"
   end
