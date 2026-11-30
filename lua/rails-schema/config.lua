@@ -11,6 +11,18 @@ M.defaults = {
   source = "auto", -- "auto" | "schema" | "db"
   rails_command = "bin/rails",
   environment = "development",
+  -- Each group links to a theme group by default, so colours follow the current
+  -- colourscheme. Override with a highlight table (e.g. { fg = "#ff0000", bold = true })
+  -- or a string to link to another group.
+  colors = {
+    title = "Title",
+    heading = "Statement",
+    separator = "Comment",
+    header = "Special",
+    name = "Identifier",
+    type = "Type",
+    constraint = "Comment",
+  },
 }
 
 M.options = vim.deepcopy(M.defaults)
