@@ -8,6 +8,7 @@ M.defaults = {
   title_pos = "center",
   show_indexes = true,
   show_foreign_keys = true,
+  source = "auto", -- "auto" | "schema" | "db"
   rails_command = "bin/rails",
   environment = "development",
 }

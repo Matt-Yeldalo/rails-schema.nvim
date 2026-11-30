@@ -24,7 +24,9 @@ function M.model_name(path, root)
   path = normalize(path or vim.api.nvim_buf_get_name(0))
   root = normalize(root)
 
-  local relative = vim.fs.relpath(root, path)
+  -- vim.fs.relpath only exists in Neovim 0.11+
+  local prefix = root:gsub("/+$", "") .. "/"
+  local relative = path:sub(1, #prefix) == prefix and path:sub(#prefix + 1) or nil
   if not relative or not relative:match("^app/models/.+%.rb$") then
     return nil, "Current file is not under app/models"
   end
@@ -32,33 +34,39 @@ function M.model_name(path, root)
   return relative:gsub("^app/models/", ""):gsub("%.rb$", "")
 end
 
-function M.resolve_table(root, model_path, opts)
-  opts = opts or {}
-  local rails = opts.rails_command or "bin/rails"
-  local env = opts.environment or "development"
-  local script = string.format(
-    'model = %q.camelize.safe_constantize; abort("Model not found") unless model; puts model.table_name',
-    model_path
-  )
+local irregular = { person = "people", child = "children", man = "men", woman = "women" }
 
-  local args = { rails, "runner", "-e", env, script }
-  local escaped = {}
-  for _, arg in ipairs(args) do
-    table.insert(escaped, vim.fn.shellescape(arg))
+local function pluralize(word)
+  local head, last = word:match("^(.*_)([^_]+)$")
+  head, last = head or "", last or word
+  if irregular[last] then return head .. irregular[last] end
+  if last:match("[^aeiou]y$") then return head .. last:sub(1, -2) .. "ies" end
+  if last:match("s$") or last:match("x$") or last:match("z$") or last:match("ch$") or last:match("sh$") then
+    return head .. last .. "es"
   end
-  local command = "cd " .. vim.fn.shellescape(root) .. " && " .. table.concat(escaped, " ")
-  local output = vim.fn.system(command)
+  return head .. last .. "s"
+end
 
-  if vim.v.shell_error ~= 0 then
-    return nil, vim.trim(output)
-  end
-
-  local table_name = vim.trim(output)
-  if table_name == "" then
-    return nil, "Rails returned an empty table name"
+-- Statically guesses the table name without booting Rails. Returns candidates in
+-- priority order; the caller decides which one exists in the schema.
+function M.table_candidates(root, model_path)
+  local candidates = {}
+  local function add(name)
+    if name and not vim.tbl_contains(candidates, name) then table.insert(candidates, name) end
   end
 
-  return table_name
+  local file = io.open(root .. "/app/models/" .. model_path .. ".rb", "r")
+  if file then
+    local content = file:read("*a")
+    file:close()
+    add(content:match([=[self%.table_name%s*=%s*["']([^"']+)["']]=]))
+  end
+
+  local segments = vim.split(model_path, "/", { plain = true })
+  add(pluralize(segments[#segments]))
+  add(pluralize((model_path:gsub("/", "_"))))
+  add(segments[#segments])
+  return candidates
 end
 
 return M

@@ -8,7 +8,7 @@ local function close()
   M.win, M.buf = nil, nil
 end
 
-function M.toggle(lines)
+function M.toggle(lines, source)
   if M.win and vim.api.nvim_win_is_valid(M.win) then
     close()
     return
@@ -35,7 +35,7 @@ function M.toggle(lines)
     col = col,
     style = "minimal",
     border = opts.border,
-    title = opts.title,
+    title = source and (" " .. vim.trim(opts.title) .. " · " .. source .. " ") or opts.title,
     title_pos = opts.title_pos,
   })
 

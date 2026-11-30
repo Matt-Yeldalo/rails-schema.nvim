@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fake rails runner: emits JSON like the real script, with noise before it.
+echo "DEPRECATION WARNING: noise"
+case "$4" in
+  *'"user"'*) echo '{"table":"users","columns":[{"name":"id","type":"integer","null":false,"default":null,"limit":null},{"name":"email","type":"string","null":false,"default":"x","limit":255}],"indexes":[{"name":"idx","columns":["email"],"unique":true}],"foreign_keys":[{"to_table":"companies","column":"company_id","primary_key":"id","name":null}]}' ;;
+  *'"ghost"'*) echo "Model not found" >&2; exit 1 ;;
+  *) echo '{"table":"widgets","columns":[],"indexes":[],"foreign_keys":[]}' ;;
+esac
