@@ -13,6 +13,16 @@ Call require("rails-schema").setup({}) and define a keymap, for example:
 
 Inside the window, press q or <Esc> to close it.
 
+SOURCE                                                       *rails-schema-source*
+
+The `source` option controls where the schema comes from:
+
+    "auto"    Read db/schema.rb, fall back to `bin/rails runner` (default)
+    "schema"  Read db/schema.rb only; Rails is never booted
+    "db"      Query the live database through `bin/rails runner`
+
+The window title shows which source was used.
+
 CONFIGURATION                                          *rails-schema-configuration*
 
 Colours follow your colourscheme by default. Each element uses a highlight group
@@ -34,3 +44,8 @@ header        RailsSchemaHeader        Special
 name          RailsSchemaName          Identifier
 type          RailsSchemaType          Type
 constraint    RailsSchemaConstraint    Comment
+
+Other options (defaults in parentheses): border ("rounded"), width (0.55),
+height (0.65), title, title_pos ("center"), show_indexes (true),
+show_foreign_keys (true), source ("auto"), rails_command ("bin/rails"),
+environment ("development").

@@ -7,6 +7,10 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Coloured output via `RailsSchema*` highlight groups, configurable with `colors`.
+- MIT license and an early/experimental notice in the README.
+
+### Added
 - `colors` option: the window is highlighted using groups linked to the current
   colourscheme (`RailsSchemaTitle`, `RailsSchemaType`, ...), overridable per element.
 

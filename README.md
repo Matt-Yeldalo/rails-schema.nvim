@@ -75,3 +75,7 @@ The floating window title shows which source was used.
 - The parser targets common Rails schema dump syntax; unusual formatting may
   need additional handling.
 - The `db` source starts a Rails runner process each time (no caching yet).
+
+## License
+
+[MIT](LICENSE)
