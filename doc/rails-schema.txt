@@ -12,3 +12,25 @@ Call require("rails-schema").setup({}) and define a keymap, for example:
     vim.keymap.set("n", "<leader>rs", "<cmd>RailsSchema<cr>")
 
 Inside the window, press q or <Esc> to close it.
+
+CONFIGURATION                                          *rails-schema-configuration*
+
+Colours follow your colourscheme by default. Each element uses a highlight group
+that links to a standard group; override any of them via `colors` in setup():
+
+    require("rails-schema").setup({
+      colors = {
+        title = { fg = "#ff9e64", bold = true }, -- highlight attributes
+        type = "Function",                       -- or link to another group
+      },
+    })
+
+Element       Group                    Default
+title         RailsSchemaTitle         Title
+subtitle      RailsSchemaSubtitle      Comment
+heading       RailsSchemaHeading       Statement
+separator     RailsSchemaSeparator     Comment
+header        RailsSchemaHeader        Special
+name          RailsSchemaName          Identifier
+type          RailsSchemaType          Type
+constraint    RailsSchemaConstraint    Comment
