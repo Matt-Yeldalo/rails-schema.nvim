@@ -29,6 +29,21 @@ describe("parser", function()
     assert.same({ "name" }, schema.indexes[3].columns)
   end)
 
+  it("parses indexes declared inside the create_table block", function()
+    local schema = assert(parser.parse(schema_path, "companies"))
+    local names = {}
+    for _, index in ipairs(schema.indexes) do names[index.name] = index end
+    assert.same({ "title" }, names["index_companies_on_title_block"].columns)
+    assert.same({ "title", "id" }, names["index_companies_on_title_and_id"].columns)
+    assert.is_true(names["index_companies_on_title_and_id"].unique)
+    assert.is_false(names["index_companies_on_title_block"].unique)
+  end)
+
+  it("does not treat t.index as a column", function()
+    local schema = assert(parser.parse(schema_path, "companies"))
+    assert.equals(1, #schema.columns)
+  end)
+
   it("parses foreign keys for the requested table only", function()
     local schema = assert(parser.parse(schema_path, "users"))
     assert.equals(1, #schema.foreign_keys)

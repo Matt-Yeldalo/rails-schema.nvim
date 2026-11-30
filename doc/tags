@@ -1,0 +1,5 @@
+rails-schema-commands	rails-schema.txt	/*rails-schema-commands*
+rails-schema-configuration	rails-schema.txt	/*rails-schema-configuration*
+rails-schema-setup	rails-schema.txt	/*rails-schema-setup*
+rails-schema-source	rails-schema.txt	/*rails-schema-source*
+rails-schema.nvim	rails-schema.txt	/*rails-schema.nvim*

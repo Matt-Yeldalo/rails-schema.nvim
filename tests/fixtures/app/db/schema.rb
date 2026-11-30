@@ -9,6 +9,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_01_000000) do
 
   create_table "companies", force: :cascade do |t|
     t.string "title"
+    t.index ["title"], name: "index_companies_on_title_block"
+    t.index ["title", "id"], name: "index_companies_on_title_and_id", unique: true
   end
 
   add_index "users", ["email"], name: "index_users_on_email", unique: true
