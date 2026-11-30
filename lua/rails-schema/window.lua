@@ -33,9 +33,10 @@ local function highlight(buf, lines)
     elseif line:match("^─+$") then
       mark(row, 0, #line, "RailsSchemaSeparator")
     elseif in_columns and line ~= "" then
-      mark(row, 0, math.min(30, #line), "RailsSchemaName")
-      if #line > 31 then mark(row, 31, math.min(45, #line), "RailsSchemaType") end
-      if #line > 46 then mark(row, 46, #line, "RailsSchemaConstraint") end
+      mark(row, 0, math.min(30, #line), "RailsSchemaConstraint")
+      -- mark(row, 0, math.min(30, #line), "RailsSchemaName")
+      -- if #line > 31 then mark(row, 31, math.min(45, #line), "RailsSchemaType") end
+      -- if #line > 46 then mark(row, 46, #line, "RailsSchemaConstraint") end
     elseif line ~= "" then
       mark(row, 0, #line, "RailsSchemaConstraint")
     end
