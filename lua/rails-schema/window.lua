@@ -23,6 +23,8 @@ local function highlight(buf, lines)
     local row = i - 1
     if i == 1 then
       mark(row, 0, #line, "RailsSchemaTitle")
+    elseif i == 2 then
+      mark(row, 0, #line, "RailsSchemaSubtitle")
     elseif line:match("^NAME%s+TYPE") then
       mark(row, 0, #line, "RailsSchemaHeader")
     elseif line:match("^[A-Z ]+$") and line ~= "" then

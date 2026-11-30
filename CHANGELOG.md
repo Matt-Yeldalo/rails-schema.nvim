@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `colors` option: the window is highlighted using groups linked to the current
+  colourscheme (`RailsSchemaTitle`, `RailsSchemaType`, ...), overridable per element.
+
 ## [0.1.0]
 
 ### Added

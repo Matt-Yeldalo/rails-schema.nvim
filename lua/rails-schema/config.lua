@@ -16,6 +16,7 @@ M.defaults = {
   -- or a string to link to another group.
   colors = {
     title = "Title",
+    subtitle = "Comment",
     heading = "Statement",
     separator = "Comment",
     header = "Special",
