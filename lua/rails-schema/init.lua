@@ -1,6 +1,6 @@
 local config = require("rails-schema.config")
 local detection = require("rails-schema.detection")
-local parser = require("rails-schema.parser")
+local source_loader = require("rails-schema.source")
 local renderer = require("rails-schema.renderer")
 local window = require("rails-schema.window")
 
@@ -26,20 +26,13 @@ function M.toggle()
     return
   end
 
-  local table_name, table_err = detection.resolve_table(root, model, config.options)
-  if not table_name then
-    vim.notify("rails-schema.nvim: Could not resolve table for " .. model .. ": " .. table_err, vim.log.levels.ERROR)
-    return
-  end
-
-  local schema_path = root .. "/db/schema.rb"
-  local schema, parse_err = parser.parse(schema_path, table_name)
+  local schema, source, err = source_loader.load(root, model, config.options)
   if not schema then
-    vim.notify("rails-schema.nvim: " .. parse_err, vim.log.levels.ERROR)
+    vim.notify("rails-schema.nvim: Could not load schema for " .. model .. ": " .. err, vim.log.levels.ERROR)
     return
   end
 
-  window.toggle(renderer.render(schema, config.options))
+  window.toggle(renderer.render(schema, config.options), source)
 end
 
 return M

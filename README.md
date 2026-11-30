@@ -6,8 +6,8 @@ model.
 ## Requirements
 
 - Neovim 0.9+
-- A Rails application with `bin/rails`
-- `db/schema.rb`
+- A Rails application
+- `db/schema.rb`, or `bin/rails` and a working database connection
 
 ## Installation (lazy.nvim)
 
@@ -46,14 +46,25 @@ mapping. Press `q` or `<Esc>` to close the floating window.
 | `title_pos`         | `center`       | Title position                                    |
 | `show_indexes`      | `true`         | Display indexes                                   |
 | `show_foreign_keys` | `true`         | Display foreign keys                              |
+| `source`            | `auto`         | `auto` (schema.rb, then database), `schema`, or `db` |
 | `rails_command`     | `bin/rails`    | Rails executable, relative to project root        |
-| `environment`       | `development`  | Rails environment used to resolve the model table |
+| `environment`       | `development`  | Rails environment used for database lookups       |
+
+## Schema sources
+
+- `schema`: parses `db/schema.rb`. The table name is guessed from the model path
+  (or a literal `self.table_name = "..."` in the model) and checked against the
+  schema. Rails is never booted.
+- `db`: runs `bin/rails runner` once and reads columns, indexes and foreign keys
+  from the live connection. Handles custom table names and `structure.sql`.
+- `auto` (default): tries `schema`, and falls back to `db` if no table matches.
+
+The floating window title shows which source was used.
 
 ## Current limitations
 
-- Reads `db/schema.rb`; `structure.sql` is not supported yet.
-- Resolves the model's table name through `bin/rails runner`, so the Rails app
-  must boot successfully.
-- The parser intentionally targets common Rails schema dump syntax; unusual
-  formatting and adapter-specific constructs may need additional handling.
-- No caching yet: each invocation starts a Rails runner process.
+- The schema source trusts `db/schema.rb`; dynamic table names (prefixes, STI)
+  are not detected unless you use `source = "db"`.
+- The parser targets common Rails schema dump syntax; unusual formatting may
+  need additional handling.
+- The `db` source starts a Rails runner process each time (no caching yet).
