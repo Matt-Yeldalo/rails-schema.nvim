@@ -30,7 +30,7 @@ local function highlight(buf, lines)
     elseif line:match("^[A-Z ]+$") and line ~= "" then
       mark(row, 0, #line, "RailsSchemaHeading")
       in_columns = line == "COLUMNS"
-    elseif line:match("^─+$") then
+    elseif (line ~= "" and line:gsub("─", "") == "") then
       mark(row, 0, #line, "RailsSchemaSeparator")
     elseif in_columns and line ~= "" then
       mark(row, 0, math.min(30, #line), "RailsSchemaName")
