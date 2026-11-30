@@ -12,6 +12,22 @@ local function unquote(value)
   return value and value:gsub('^"', ""):gsub('"$', ""):gsub("^'", ""):gsub("'", "") or nil
 end
 
+local function build_index(index_columns, index_options)
+  local columns = {}
+  for column in (index_columns or ""):gmatch('["\']([^"\']+)["\']') do
+    table.insert(columns, column)
+  end
+  if #columns == 0 and index_columns and not index_columns:find('["\']') then
+    table.insert(columns, index_columns)
+  end
+  local parsed_options = split_options(index_options or "")
+  return {
+    columns = columns,
+    name = unquote(parsed_options.name),
+    unique = parsed_options.unique == "true",
+  }
+end
+
 function M.parse(schema_path, target_table)
   local lines = vim.fn.readfile(schema_path)
   if vim.v.shell_error ~= 0 then
@@ -39,6 +55,15 @@ function M.parse(schema_path, target_table)
       if line:match("^%s*end%s*$") then
         in_table = false
       else
+        local block_columns, block_options = line:match('^%s*t%.index%s+%[([^%]]+)%]%s*,?%s*(.*)$')
+        if not block_columns then
+          block_columns, block_options = line:match('^%s*t%.index%s+["\']([^"\']+)["\']%s*,?%s*(.*)$')
+          block_columns = block_columns and ('"' .. block_columns .. '"') or nil
+        end
+        if block_columns then
+          table.insert(schema.indexes, build_index(block_columns, block_options))
+        end
+
         local column_type, column_name, options = line:match('^%s*t%.([%w_]+)%s+["\']([^"\']+)["\']%s*,?%s*(.*)$')
         if column_type and column_name then
           local parsed_options = split_options(options or "")
@@ -62,19 +87,7 @@ function M.parse(schema_path, target_table)
     end
 
     if index_table == target_table then
-      local columns = {}
-      for column in (index_columns or ""):gmatch('["\']([^"\']+)["\']') do
-        table.insert(columns, column)
-      end
-      if #columns == 0 and index_columns and not index_columns:find('["\']') then
-        table.insert(columns, index_columns)
-      end
-      local parsed_options = split_options(index_options or "")
-      table.insert(schema.indexes, {
-        columns = columns,
-        name = unquote(parsed_options.name),
-        unique = parsed_options.unique == "true",
-      })
+      table.insert(schema.indexes, build_index(index_columns, index_options))
     end
 
     local fk_table, fk_to, fk_options = line:match('add_foreign_key%s+["\']([^"\']+)["\']%s*,%s*["\']([^"\']+)["\']%s*,?%s*(.*)')
